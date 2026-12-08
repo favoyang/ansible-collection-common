@@ -11,7 +11,8 @@ Generic Caddy web server setup with Docker Compose, including configuration vali
   vars:
     # Required: Docker image reference used for validation and deployment
     caddy_image: "caddy:2"
-    # Optional: key type for newly issued leaf certificates (default p384)
+    # Optional: key type for newly issued leaf certificates (default p384).
+    # Applies to the bundled Caddyfile template only.
     caddy_key_type: "p384"
     # Override the default bundled Caddyfile if desired
     caddy_caddyfile_template: "files/caddy/Caddyfile.j2"

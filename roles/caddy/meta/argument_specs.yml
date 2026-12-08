@@ -23,10 +23,15 @@ argument_specs:
         type: "str"
         required: false
         default: "p384"
+        choices:
+          - "ed25519"
+          - "p256"
+          - "p384"
+          - "rsa2048"
+          - "rsa4096"
         description: >-
-          Key type for newly issued leaf certificates (p256, p384, p521,
-          ed25519 or rsa). Existing certificates keep their key until the
-          next renewal.
+          Caddy global key_type for newly issued leaf certificates. Existing
+          certificates keep their key until the next renewal.
       caddy_local_docker_command:
         type: "str"
         required: false
