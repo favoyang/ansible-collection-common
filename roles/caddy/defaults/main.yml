@@ -4,6 +4,10 @@
 
 # Optional variables with sensible defaults
 caddy_caddyfile_template: Caddyfile.default.j2
+# Leaf certificate key type. P-384 keeps certificates valid after Chrome and
+# Edge stop trusting P-256 ECDSA keys on 2027-03-15. New keys use this type;
+# existing certificates stay in place until their next renewal.
+caddy_key_type: p384
 caddy_local_docker_command: >-
   {{ 'docker' if lookup('ansible.builtin.pipe', 'uname -s') == 'Darwin'
      else 'sudo docker' }}
